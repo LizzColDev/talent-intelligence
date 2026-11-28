@@ -3,28 +3,39 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# Datos y documentos privados
+ 
+# Private data and documents
 data/
 *.pdf
 *.docx
 *.doc
 *.xlsx
 
-# Configuración privada
+# Private settings
 .env
 .env.*
 
-# Bases de datos
+# Databases
 *.db
 *.sqlite
 *.sqlite3
 
-# Resultados y temporales
+# Results and temporary files
 outputs/
 temp/
 .cache/
 
-# Sistema
+# System
 .DS_Store
 Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+EOF
