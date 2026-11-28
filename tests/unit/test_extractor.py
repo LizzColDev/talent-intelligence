@@ -93,3 +93,59 @@ def test_sha256_matches_original_file(tmp_path):
 
     assert result.sha256 == expected_hash
     assert result.size_bytes == pdf_path.stat().st_size
+
+
+def test_pdf_without_extractable_text_returns_no_text_detected(tmp_path):
+    """A PDF containing no text should return no_text_detected."""
+
+    pdf_path = tmp_path / "empty.pdf"
+
+    document = pymupdf.open()
+    document.new_page()
+    document.save(pdf_path)
+    document.close()
+
+    result = extract_document(pdf_path)
+
+    assert result.status == "no_text_detected"
+    assert result.text == ""
+    assert result.page_count == 1
+
+
+def test_corrupted_pdf_raises_extraction_error(tmp_path):
+    """A corrupted PDF should raise ExtractionError."""
+
+    pdf_path = tmp_path / "corrupted.pdf"
+    pdf_path.write_bytes(b"This is not a valid PDF document.")
+
+    with pytest.raises(ExtractionError):
+        extract_document(pdf_path)
+
+
+def test_corrupted_docx_raises_extraction_error(tmp_path):
+    """A corrupted DOCX should raise ExtractionError."""
+
+    docx_path = tmp_path / "corrupted.docx"
+    docx_path.write_bytes(b"This is not a valid DOCX document.")
+
+    with pytest.raises(ExtractionError):
+        extract_document(docx_path)
+
+
+def test_password_protected_pdf_raises_extraction_error(tmp_path):
+    """A password-protected PDF should raise ExtractionError."""
+
+    pdf_path = tmp_path / "protected.pdf"
+
+    document = pymupdf.open()
+    document.new_page()
+    document.save(
+        pdf_path,
+        encryption=pymupdf.PDF_ENCRYPT_AES_256,
+        owner_pw="owner-password",
+        user_pw="user-password",
+    )
+    document.close()
+
+    with pytest.raises(ExtractionError, match="password-protected"):
+        extract_document(pdf_path)
