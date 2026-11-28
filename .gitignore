@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datos y documentos privados
+data/
+*.pdf
+*.docx
+*.doc
+*.xlsx
+
+# Configuración privada
+.env
+.env.*
+
+# Bases de datos
+*.db
+*.sqlite
+*.sqlite3
+
+# Resultados y temporales
+outputs/
+temp/
+.cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
